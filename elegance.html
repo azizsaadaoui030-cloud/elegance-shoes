@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ÉLÉGANCE SHOES | Chaussures Femmes en Tunisie</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            champagne: {
+              50: '#FDFBF9',
+              100: '#F9F3EE',
+              200: '#F0E1D5',
+              300: '#E3C6B1',
+              400: '#D4A588',
+              500: '#C58665',
+              600: '#B06D4D',
+            },
+            charcoal: {
+              800: '#2A2726',
+              900: '#1C1917',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-champagne-50 text-charcoal-900 font-sans antialiased selection:bg-champagne-300 selection:text-charcoal-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-champagne-200 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        
+        <!-- Brand Logo -->
+        <a href="#" onclick="filterCategory('all')" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-full bg-charcoal-900 text-champagne-200 flex items-center justify-center font-serif text-xl font-bold shadow-sm group-hover:bg-champagne-500 group-hover:text-white transition-colors">
+            É
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-charcoal-900 block leading-none">ÉLÉGANCE</span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-champagne-600 font-semibold block mt-0.5">Shoes Tunisia</span>
+          </div>
+        </a>
+
+        <!-- Desktop Category Navigation -->
+        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" id="desktop-nav">
+          <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active px-4 py-2 rounded-full text-sm font-medium transition-all bg-charcoal-900 text-white">
+            Tout voir
+          </button>
+          <button onclick="filterCategory('talons')" data-cat="talons" class="cat-btn px-4 py-2 rounded-full text-sm font-medium text-charcoal-800 hover:bg-champagne-100 transition-all">
+            Talons
+          </button>
+          <button onclick="filterCategory('sneakers')" data-cat="sneakers" class="cat-btn px-4 py-2 rounded-full text-sm font-medium text-charcoal-800 hover:bg-champagne-100 transition-all">
+            Sneakers
+          </button>
+          <button onclick="filterCategory('sandales')" data-cat="sandales" class="cat-btn px-4 py-2 rounded-full text-sm font-medium text-charcoal-800 hover:bg-champagne-100 transition-all">
+            Sandales
+          </button>
+          <button onclick="filterCategory('bottes')" data-cat="bottes" class="cat-btn px-4 py-2 rounded-full text-sm font-medium text-charcoal-800 hover:bg-champagne-100 transition-all">
+            Bottes & Mocassins
+          </button>
+        </nav>
+
+        <!-- Cart Button -->
+        <div class="flex items-center gap-3">
+          <button onclick="toggleCart(true)" class="relative p-3 rounded-full bg-champagne-100 hover:bg-champagne-200 text-charcoal-900 transition-all flex items-center gap-2 group" aria-label="Ouvrir le panier">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-charcoal-900 group-hover:scale-105 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline text-sm font-medium">Panier</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white bg-champagne-600 rounded-full transition-transform">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Category Filter Scrollbar -->
+      <div class="flex md:hidden overflow-x-auto py-3 gap-2 no-scrollbar border-t border-champagne-100">
+        <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-charcoal-900 text-white">
+          Tout voir
+        </button>
+        <button onclick="filterCategory('talons')" data-cat="talons" class="cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-champagne-100 text-charcoal-800">
+          Talons
+        </button>
+        <button onclick="filterCategory('sneakers')" data-cat="sneakers" class="cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-champagne-100 text-charcoal-800">
+          Sneakers
+        </button>
+        <button onclick="filterCategory('sandales')" data-cat="sandales" class="cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-champagne-100 text-charcoal-800">
+          Sandales
+        </button>
+        <button onclick="filterCategory('bottes')" data-cat="bottes" class="cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium bg-champagne-100 text-charcoal-800">
+          Bottes & Mocassins
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-champagne-100 via-champagne-50 to-champagne-200/60 border-b border-champagne-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Hero Text -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/80 border border-champagne-300 text-champagne-600 text-xs font-semibold tracking-widest uppercase shadow-sm">
+            Nouvelle Collection 2026
+          </span>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal-900 leading-tight">
+            Marchez avec <span class="italic text-champagne-600 font-normal">élégance</span> à chaque pas.
+          </h1>
+          <p class="text-base sm:text-lg text-charcoal-800/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Découvrez notre sélection exclusive de chaussures pour femmes. Du chic intemporel de nos escarpins au confort absolu de nos sneakers en cuir. Livraison rapide partout en Tunisie.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+            <a href="#collection" class="px-8 py-4 rounded-full bg-charcoal-900 text-white font-medium text-sm hover:bg-champagne-600 transition-all shadow-lg hover:shadow-xl text-center">
+              Découvrir la collection
+            </a>
+            <div class="flex items-center justify-center gap-2 text-xs text-charcoal-800/75 font-medium px-4 py-2">
+              <svg class="w-5 h-5 text-champagne-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              Paiement à la livraison (TND)
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Showcase Image -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] bg-champagne-200 border-4 border-white">
+            <img 
+              src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1000&q=80" 
+              alt="Collection Chaussures Femmes Élégance" 
+              onerror="this.src='https://placehold.co/800x600/F0E1D5/1C1917?text=Collection+Femme'"
+              class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
+            >
+            <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-lg border border-champagne-100">
+              <p class="text-xs text-champagne-600 font-semibold uppercase tracking-wider">Best-Seller</p>
+              <p class="font-serif text-base font-bold text-charcoal-900">Escarpins Velours & Soie</p>
+              <p class="text-xs text-gray-500 mt-0.5">Pointures 36 au 40 disponibles</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Product Catalog -->
+  <main id="collection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    
+    <!-- Section Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal-900">Notre Catalogue</h2>
+        <p class="text-sm text-gray-600 mt-1" id="category-subtitle">Affichage de tous nos modèles (6 paires)</p>
+      </div>
+      <div class="text-xs text-gray-500 bg-white px-4 py-2 rounded-full border border-champagne-200 self-start sm:self-auto">
+        Livraison 7 TND • Gratuite dès 200 TND
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Products are dynamically injected via JavaScript -->
+    </div>
+
+  </main>
+
+  <!-- Features / Trust Banner -->
+  <section class="bg-white border-t border-champagne-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div class="p-6 rounded-2xl bg-champagne-50 border border-champagne-100">
+          <div class="w-12 h-12 mx-auto rounded-full bg-champagne-200/70 text-champagne-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-charcoal-900">Livraison Express 24h-48h</h3>
+          <p class="text-sm text-gray-600 mt-1">Expédition rapide à domicile sur tout le territoire tunisien.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-champagne-50 border border-champagne-100">
+          <div class="w-12 h-12 mx-auto rounded-full bg-champagne-200/70 text-champagne-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-charcoal-900">Qualité & Confort Garantis</h3>
+          <p class="text-sm text-gray-600 mt-1">Finitions soignées et semelles ergonomiques pour votre bien-être.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-champagne-50 border border-champagne-100">
+          <div class="w-12 h-12 mx-auto rounded-full bg-champagne-200/70 text-champagne-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-charcoal-900">Échange de Pointure Facile</h3>
+          <p class="text-sm text-gray-600 mt-1">Un souci de taille ? Nous échangeons votre paire sous 7 jours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal-900 text-champagne-100 py-10 border-t border-charcoal-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="text-center sm:text-left">
+        <span class="font-serif text-xl font-bold tracking-wider text-white">ÉLÉGANCE SHOES</span>
+        <p class="text-xs text-gray-400 mt-1">© 2026 Élégance Shoes Tunisie. Tous droits réservés.</p>
+      </div>
+      <div class="text-xs text-gray-400">
+        Service Client : <span class="text-champagne-300 font-medium">+216 71 000 000</span> • Instagram : <span class="text-champagne-300 font-medium">@eleganceshoes.tn</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER SHOPPING CART DRAWER                                       -->
+  <!-- ===================================================================== -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-charcoal-900/50 backdrop-blur-xs z-50 hidden transition-opacity opacity-0"></div>
+  
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+    
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-champagne-200 flex items-center justify-between bg-champagne-50">
+      <div class="flex items-center gap-2">
+        <h2 class="font-serif text-xl font-bold text-charcoal-900">Votre Panier</h2>
+        <span id="drawer-count" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-champagne-200 text-charcoal-900">0</span>
+      </div>
+      <button onclick="toggleCart(false)" class="p-2 rounded-full hover:bg-champagne-200/60 text-charcoal-800 transition-colors" aria-label="Fermer le panier">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Drawer Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Cart items injected via JS -->
+    </div>
+
+    <!-- Drawer Footer / Totals -->
+    <div id="cart-footer" class="p-6 border-t border-champagne-200 bg-champagne-50/70 space-y-4 hidden">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-gray-600">
+          <span>Sous-total</span>
+          <span id="cart-subtotal" class="font-medium text-charcoal-900">0.00 TND</span>
+        </div>
+        <div class="flex justify-between text-gray-600">
+          <span>Frais de livraison</span>
+          <span id="cart-shipping" class="font-medium text-charcoal-900">7.00 TND</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-charcoal-900 pt-2 border-t border-champagne-200">
+          <span>Total TTC</span>
+          <span id="cart-total" class="text-champagne-600 text-lg">0.00 TND</span>
+        </div>
+      </div>
+
+      <button onclick="openCheckoutModal()" class="w-full py-3.5 px-6 rounded-full bg-charcoal-900 hover:bg-champagne-600 text-white font-semibold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+        <span>Commander maintenant</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- CHECKOUT MODAL (COMMANDE)                                             -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal-900/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-champagne-200 animate-fade-in">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-5 bg-champagne-50 border-b border-champagne-200 flex justify-between items-center">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-charcoal-900">Finaliser votre commande</h3>
+          <p class="text-xs text-gray-500 mt-0.5">Paiement en espèces à la livraison</p>
+        </div>
+        <button onclick="closeCheckoutModal()" class="p-2 rounded-full hover:bg-champagne-200/60 text-gray-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Checkout Form View -->
+      <form id="checkout-form" onsubmit="submitOrder(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-1.5">Nom & Prénom *</label>
+          <input type="text" id="cust-name" required placeholder="Ex: Sarra Ben Ali" class="w-full px-4 py-3 rounded-xl border border-champagne-300 focus:outline-none focus:ring-2 focus:ring-champagne-500 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-1.5">Numéro de Téléphone *</label>
+          <input type="tel" id="cust-phone" required placeholder="Ex: 22 123 456" class="w-full px-4 py-3 rounded-xl border border-champagne-300 focus:outline-none focus:ring-2 focus:ring-champagne-500 text-sm">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-1.5">Gouvernorat / Ville *</label>
+            <select id="cust-city" required class="w-full px-4 py-3 rounded-xl border border-champagne-300 focus:outline-none focus:ring-2 focus:ring-champagne-500 text-sm bg-white">
+              <option value="Tunis">Tunis</option>
+              <option value="Ariana">Ariana</option>
+              <option value="Ben Arous">Ben Arous</option>
+              <option value="Manouba">Manouba</option>
+              <option value="Sousse">Sousse</option>
+              <option value="Sfax">Sfax</option>
+              <option value="Nabeul">Nabeul</option>
+              <option value="Bizerte">Bizerte</option>
+              <option value="Béja">Béja</option>
+              <option value="Monastir">Monastir</option>
+              <option value="Autre">Autre ville</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-1.5">Total à payer</label>
+            <div id="modal-total-display" class="w-full px-4 py-3 rounded-xl bg-champagne-100 font-bold text-champagne-600 text-sm border border-champagne-200">
+              0.00 TND
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800 mb-1.5">Adresse complète de livraison *</label>
+          <textarea id="cust-address" required rows="2" placeholder="Rue, numéro de maison, quartier..." class="w-full px-4 py-2.5 rounded-xl border border-champagne-300 focus:outline-none focus:ring-2 focus:ring-champagne-500 text-sm"></textarea>
+        </div>
+
+        <div class="pt-2 flex gap-3">
+          <button type="button" onclick="closeCheckoutModal()" class="flex-1 py-3 px-4 rounded-full border border-champagne-300 text-charcoal-800 font-medium text-sm hover:bg-champagne-50 transition-colors">
+            Annuler
+          </button>
+          <button type="submit" class="flex-1 py-3 px-4 rounded-full bg-charcoal-900 hover:bg-champagne-600 text-white font-semibold text-sm shadow-md transition-colors">
+            Confirmer la commande
+          </button>
+        </div>
+      </form>
+
+      <!-- Order Success Confirmation View (Hidden by default) -->
+      <div id="order-success-view" class="p-8 text-center hidden space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h4 class="font-serif text-2xl font-bold text-charcoal-900">Merci pour votre commande !</h4>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          Votre commande <span id="order-ref" class="font-bold text-charcoal-900">#EL-2026</span> a bien été enregistrée. Notre équipe vous contactera par téléphone dans quelques instants pour confirmer l'expédition.
+        </p>
+        <div class="pt-4">
+          <button onclick="resetAfterOrder()" class="px-8 py-3 rounded-full bg-charcoal-900 text-white text-sm font-medium hover:bg-champagne-600 transition-colors">
+            Continuer mes achats
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Catalogue des produits (6 paires de chaussures femmes avec photos Unsplash)
+     */
+    const products = [
+      {
+        id: 1,
+        name: "Escarpins Stiletto Rose Nude",
+        category: "talons",
+        categoryLabel: "Talons",
+        price: 135,
+        tag: "Tendance",
+        image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80",
+        description: "Talon fin 9cm, finition douce et bout pointu élégant."
+      },
+      {
+        id: 2,
+        name: "Sneakers Cuir Blanc Minimal",
+        category: "sneakers",
+        categoryLabel: "Sneakers",
+        price: 149,
+        tag: "Confort +",
+        image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=700&q=80",
+        description: "Cuir souple blanc pur avec semelle compensée ultra-légère."
+      },
+      {
+        id: 3,
+        name: "Sandales Dorées à Brides",
+        category: "sandales",
+        categoryLabel: "Sandales",
+        price: 98,
+        tag: "Été Chic",
+        image: "https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&fit=crop&w=700&q=80",
+        description: "Brides fines dorées métallisées, idéales pour vos soirées."
+      },
+      {
+        id: 4,
+        name: "Bottines Chelsea Daim Camel",
+        category: "bottes",
+        categoryLabel: "Bottes & Mocassins",
+        price: 175,
+        tag: "Nouveau",
+        image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80",
+        description: "Daim camel véritable avec talon bloc stable de 5cm."
+      },
+      {
+        id: 5,
+        name: "Escarpins Satin Noir Soirée",
+        category: "talons",
+        categoryLabel: "Talons",
+        price: 155,
+        tag: "Best-Seller",
+        image: "https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f?auto=format&fit=crop&w=700&q=80",
+        description: "Satin noir profond avec bride cheville délicate."
+      },
+      {
+        id: 6,
+        name: "Mocassins Classiques Boucle Or",
+        category: "bottes",
+        categoryLabel: "Bottes & Mocassins",
+        price: 125,
+        tag: "Bureau & Ville",
+        image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=700&q=80",
+        description: "Style chic décontracté avec mors doré sur le dessus."
+      }
+    ];
+
+    const availableSizes = [36, 37, 38, 39, 40];
+    
+    // État de l'application
+    let currentCategory = 'all';
+    let selectedSizes = {}; // Stocke la pointure choisie par produit { productId: 38 }
+    let cart = []; // [{ key: "1-38", productId: 1, name, price, image, size: 38, qty: 1 }]
+
+    // Initialisation par défaut des pointures à 38 pour chaque produit
+    products.forEach(p => {
+      selectedSizes[p.id] = 38;
+    });
+
+    /**
+     * Affiche la grille des produits selon la catégorie sélectionnée
+     */
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const subtitle = document.getElementById('category-subtitle');
+      
+      const filtered = currentCategory === 'all' 
+        ? products 
+        : products.filter(p => p.category === currentCategory);
+
+      subtitle.textContent = `Affichage de ${filtered.length} modèle${filtered.length > 1 ? 's' : ''}`;
+
+      grid.innerHTML = filtered.map(product => {
+        const currentSize = selectedSizes[product.id];
+        return `
+          <article class="bg-white rounded-3xl overflow-hidden border border-champagne-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+            
+            <!-- Image Container -->
+            <div class="relative aspect-[4/3] overflow-hidden bg-champagne-100">
+              <img 
+                src="${product.image}" 
+                alt="${product.name}"
+                onerror="this.src='https://placehold.co/600x450/F0E1D5/1C1917?text=${encodeURIComponent(product.name)}'"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              >
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[11px] font-semibold uppercase tracking-wider text-charcoal-900 shadow-xs">
+                ${product.tag}
+              </span>
+              <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-charcoal-900/80 text-white text-[11px] font-medium">
+                ${product.categoryLabel}
+              </span>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div>
+                <div class="flex justify-between items-start gap-2">
+                  <h3 class="font-serif text-xl font-bold text-charcoal-900 leading-snug group-hover:text-champagne-600 transition-colors">
+                    ${product.name}
+                  </h3>
+                  <span class="font-bold text-lg text-champagne-600 whitespace-nowrap">
+                    ${product.price} TND
+                  </span>
+                </div>
+                <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">
+                  ${product.description}
+                </p>
+              </div>
+
+              <!-- Size Selector & Add Button -->
+              <div class="space-y-4 pt-2 border-t border-champagne-100">
+                <div>
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Pointure :</span>
+                    <span class="text-xs font-bold text-charcoal-900">Taille ${currentSize}</span>
+                  </div>
+                  <div class="grid grid-cols-5 gap-1.5">
+                    ${availableSizes.map(size => `
+                      <button 
+                        type="button"
+                        onclick="selectSize(${product.id}, ${size})"
+                        class="py-2 rounded-xl text-xs font-semibold border transition-all ${
+                          currentSize === size 
+                            ? 'bg-charcoal-900 text-white border-charcoal-900 shadow-xs' 
+                            : 'bg-champagne-50 text-charcoal-800 border-champagne-200 hover:border-champagne-400'
+                        }"
+                      >
+                        ${size}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <button 
+                  type="button"
+                  onclick="addToCart(${product.id})"
+                  class="w-full py-3.5 px-5 rounded-full bg-champagne-100 hover:bg-charcoal-900 text-charcoal-900 hover:text-white font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2 group/btn cursor-pointer"
+                >
+                  <svg class="w-4 h-4 transition-transform group-hover/btn:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                  </svg>
+                  <span>Ajouter au panier</span>
+                </button>
+              </div>
+            </div>
+
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Filtre les produits par catégorie
+     */
+    function filterCategory(category) {
+      currentCategory = category;
+      
+      // Mise à jour visuelle des boutons de filtre
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.classList.remove('bg-champagne-100', 'text-charcoal-800', 'hover:bg-champagne-100');
+          btn.classList.add('bg-charcoal-900', 'text-white');
+        } else {
+          btn.classList.remove('bg-charcoal-900', 'text-white');
+          btn.classList.add('bg-champagne-100', 'text-charcoal-800');
+        }
+      });
+
+      renderProducts();
+    }
+
+    /**
+     * Sélectionne une pointure pour un produit donné
+     */
+    function selectSize(productId, size) {
+      selectedSizes[productId] = size;
+      renderProducts();
+    }
+
+    /**
+     * Ajoute un produit (avec sa pointure sélectionnée) au panier
+     */
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const size = selectedSizes[productId];
+      const itemKey = `${productId}-${size}`;
+
+      const existingItem = cart.find(item => item.key === itemKey);
+      if (existingItem) {
+        existingItem.qty += 1;
+      } else {
+        cart.push({
+          key: itemKey,
+          productId: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          size: size,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`Ajouté : ${product.name} (Pointure ${size})`);
+    }
+
+    /**
+     * Modifie la quantité d'un article dans le panier
+     */
+    function updateQty(itemKey, delta) {
+      const index = cart.findIndex(item => item.key === itemKey);
+      if (index === -1) return;
+
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    /**
+     * Supprime un article du panier
+     */
+    function removeFromCart(itemKey) {
+      cart = cart.filter(item => item.key !== itemKey);
+      updateCartUI();
+    }
+
+    /**
+     * Calcule les totaux et met à jour l'interface du panier
+     */
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const shipping = subtotal >= 200 || subtotal === 0 ? 0 : 7;
+      const total = subtotal + shipping;
+
+      // Badges compteurs
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('drawer-count').textContent = totalItems;
+
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+            <div class="w-16 h-16 rounded-full bg-champagne-100 text-champagne-500 flex items-center justify-center">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            </div>
+            <div>
+              <p class="font-serif text-lg font-bold text-charcoal-900">Votre panier est vide</p>
+              <p class="text-xs text-gray-500 mt-1 max-w-xs">Parcourez notre collection et choisissez votre paire coup de cœur.</p>
+            </div>
+            <button onclick="toggleCart(false)" class="px-6 py-2.5 rounded-full bg-charcoal-900 text-white text-xs font-semibold hover:bg-champagne-600 transition-colors">
+              Voir les chaussures
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = cart.map(item => `
+        <div class="flex gap-4 p-3.5 rounded-2xl bg-champagne-50/80 border border-champagne-200/70 items-center">
+          <img 
+            src="${item.image}" 
+            alt="${item.name}" 
+            onerror="this.src='https://placehold.co/100x100/F0E1D5/1C1917?text=Shoe'"
+            class="w-20 h-20 rounded-xl object-cover bg-white border border-champagne-100 shrink-0"
+          >
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-start gap-1">
+              <h4 class="font-serif text-sm font-bold text-charcoal-900 truncate">${item.name}</h4>
+              <button onclick="removeFromCart('${item.key}')" class="text-gray-400 hover:text-red-500 p-1 transition-colors" title="Supprimer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>
+            <p class="text-xs text-gray-500 mt-0.5">Pointure : <span class="font-semibold text-charcoal-800">${item.size}</span></p>
+            <div class="flex items-center justify-between mt-3">
+              <div class="flex items-center bg-white rounded-full border border-champagne-200 px-1 py-0.5">
+                <button onclick="updateQty('${item.key}', -1)" class="w-6 h-6 rounded-full hover:bg-champagne-100 text-charcoal-900 font-bold text-xs flex items-center justify-center">-</button>
+                <span class="px-2.5 text-xs font-bold text-charcoal-900">${item.qty}</span>
+                <button onclick="updateQty('${item.key}', 1)" class="w-6 h-6 rounded-full hover:bg-champagne-100 text-charcoal-900 font-bold text-xs flex items-center justify-center">+</button>
+              </div>
+              <span class="font-bold text-sm text-champagne-600">${(item.price * item.qty).toFixed(2)} TND</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('cart-subtotal').textContent = `${subtotal.toFixed(2)} TND`;
+      document.getElementById('cart-shipping').textContent = shipping === 0 ? 'Gratuite' : `${shipping.toFixed(2)} TND`;
+      document.getElementById('cart-total').textContent = `${total.toFixed(2)} TND`;
+      document.getElementById('modal-total-display').textContent = `${total.toFixed(2)} TND`;
+    }
+
+    /**
+     * Ouvre ou ferme le tiroir latéral du panier
+     */
+    function toggleCart(open) {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+
+      if (open) {
+        overlay.classList.remove('hidden');
+        setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('opacity-0');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+      }
+    }
+
+    /**
+     * Ouvre la fenêtre de validation de commande
+     */
+    function openCheckoutModal() {
+      toggleCart(false);
+      document.getElementById('checkout-form').classList.remove('hidden');
+      document.getElementById('order-success-view').classList.add('hidden');
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    /**
+     * Ferme la fenêtre de commande
+     */
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Traite la soumission du formulaire de commande
+     */
+    function submitOrder(e) {
+      e.preventDefault();
+      const randomRef = '#EL-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('order-ref').textContent = randomRef;
+      
+      document.getElementById('checkout-form').classList.add('hidden');
+      document.getElementById('order-success-view').classList.remove('hidden');
+    }
+
+    /**
+     * Réinitialise le panier après confirmation
+     */
+    function resetAfterOrder() {
+      cart = [];
+      updateCartUI();
+      document.getElementById('checkout-form').reset();
+      closeCheckoutModal();
+    }
+
+    /**
+     * Affiche une petite notification élégante en bas à droite
+     */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-charcoal-900 text-white text-xs font-medium px-4 py-3 rounded-2xl shadow-xl border border-champagne-500/30 flex items-center gap-2.5 transform translate-y-2 opacity-0 transition-all duration-300';
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-champagne-400"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // Lancement initial au chargement de la page
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
